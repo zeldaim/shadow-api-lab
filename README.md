@@ -33,6 +33,25 @@ bash run_sim.sh
 # → runs/<시각>/report.md
 ```
 
+## 대시보드 (데모 — 샘플 데이터 포함)
+
+`sample/` + `sbom/summary.md` 가 들어있어 **바로 화면을 볼 수 있다**(스크린샷용):
+
+```bash
+pip install streamlit anthropic        # 대시보드 + (선택) LLM
+streamlit run app_dashboard.py
+```
+사이드바 경로를 샘플로 지정:
+- http.log → `sample/zeek/http.log`
+- scan.json → `sample/scan.json`
+- 인벤토리 폴더 → `inventory`
+- SBOM summary.md → `sbom/summary.md`
+
+→ KPI(Shadow·Zombie·부품 Critical) · 위험순위(BOLA 열거 `max_ids` 포함) · 규칙기반 보고서가 뜬다.
+**LLM 보고서**: `ANTHROPIC_API_KEY` 를 환경변수로 넣으면 "LLM 보고서 생성(Claude)" 버튼으로 경영진용 보고서를 만들고 `.md` 로 받는다 (자동 갱신돼도 유지).
+
+실제 SBOM 요약은 `bash tools/gen_sbom.sh <이미지>` → `runs/sbom/summary.md` 를 위 'SBOM summary.md' 경로에 지정하면 된다.
+
 ## 판정 규칙
 
 | 인벤토리 | 분류 |

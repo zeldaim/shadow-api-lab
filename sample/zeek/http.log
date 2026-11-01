@@ -1,0 +1,22 @@
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	method	host	uri	user_agent	status_code
+1730000000.0	Cuid32382	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/api/v2/products	Mozilla/5.0	200
+1730000000.0	Cuid20284	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/api/v2/products	Mozilla/5.0	200
+1730000000.0	Cuid28688	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/api/v2/products	Mozilla/5.0	200
+1730000000.0	Cuid4272	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/api/v2/products	Mozilla/5.0	200
+1730000000.0	Cuid18297	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/api/v2/products/5	Mozilla/5.0	200
+1730000000.0	Cuid5520	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/api/v2/users/me	Mozilla/5.0	200
+1730000000.0	Cuid6108	10.0.0.11	44000	10.0.0.5	8000	POST	shop.test	/api/v2/login	Mozilla/5.0	200
+1730000000.0	Cuid13182	10.0.0.12	44000	10.0.0.5	8000	GET	shop.test	/api/v2/products	Mozilla/5.0	200
+1730000000.0	Cuid23609	10.0.0.12	44000	10.0.0.5	8000	GET	shop.test	/api/v2/cart	Mozilla/5.0	200
+1730000000.0	Cuid815	10.0.0.66	44000	10.0.0.5	8000	GET	shop.test	/api/v1/users/2	curl/8.1	200
+1730000000.0	Cuid12627	10.0.0.66	44000	10.0.0.5	8000	GET	shop.test	/api/v1/users/3	curl/8.1	200
+1730000000.0	Cuid32547	10.0.0.66	44000	10.0.0.5	8000	GET	shop.test	/api/v1/users/4	curl/8.1	200
+1730000000.0	Cuid26871	10.0.0.66	44000	10.0.0.5	8000	GET	shop.test	/api/v1/users/5	curl/8.1	200
+1730000000.0	Cuid18615	10.0.0.66	44000	10.0.0.5	8000	GET	shop.test	/api/v1/users/6	curl/8.1	200
+1730000000.0	Cuid13365	10.0.0.66	44000	10.0.0.5	8000	GET	shop.test	/api/v0/products	curl/8.1	200
+1730000000.0	Cuid6907	10.0.0.66	44000	10.0.0.5	8000	GET	shop.test	/api/v2/debug/config	curl/8.1	200
+1730000000.0	Cuid29905	10.0.0.70	44000	10.0.0.5	8000	GET	shop.test	/api/internal/export	python-requests/2.31	200
+1730000000.0	Cuid18922	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/index.php	Mozilla/5.0	200
+1730000000.0	Cuid24678	10.0.0.11	44000	10.0.0.5	8000	GET	shop.test	/products.php	Mozilla/5.0	200
+1730000000.0	Cuid7769	10.0.0.99	44000	10.0.0.5	8000	GET	shop.test	/api/v2/products	lab-scanner	200
+1730000000.0	Cuid18729	10.0.0.99	44000	10.0.0.5	8000	GET	shop.test	/api/internal/export	lab-scanner	200

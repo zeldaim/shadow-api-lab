@@ -7,7 +7,8 @@
   - 자동 갱신(새로고침 주기 선택) → 미러링 로그가 쌓이면 숫자가 올라간다 (관제 화면 느낌)
   - KPI 카드 · 연관성(명세·스캔·미러링·SBOM) · 위험 순위 막대
   - 규칙 기반 보고서를 화면에서 보고 .md 로 다운로드
-  - (자리) LLM 보고서 버튼 — 수치만 Claude API 로 보내 문장형 보고서 (키 있을 때만)
+  - LLM 보고서 버튼 — 수치만 Claude API 로 보내 경영진용 문장형 보고서 생성 → 화면 표시 + .md 다운로드
+    (ANTHROPIC_API_KEY 있을 때. 세션에 보관해 자동 갱신돼도 유지)
 
 입력은 analyze.py 와 같다. 사이드바에서 경로를 바꾼다.
 """
@@ -116,14 +117,26 @@ if b1.button("LLM 보고서 생성 (Claude)"):
         try:
             import anthropic
             client = anthropic.Anthropic(api_key=key)
-            msg = client.messages.create(
-                model="claude-sonnet-5-5", max_tokens=1500,
-                messages=[{"role": "user", "content":
-                           "아래는 API 자산 점검 수치다. 경영진용 한국어 보안 보고서를 써라. "
-                           "Shadow/Zombie 위험, 권고, 우선순위 중심.\n\n" + report}])
-            st.markdown(msg.content[0].text)
+            with st.spinner("Claude 가 경영진 보고서 작성 중..."):
+                msg = client.messages.create(
+                    model="claude-sonnet-5-5", max_tokens=1500,
+                    messages=[{"role": "user", "content":
+                               "아래는 API 자산 점검 수치다. 경영진용 한국어 보안 보고서를 써라. "
+                               "Shadow/Zombie 위험, SBOM 취약 부품, 권고, 우선순위 중심.\n\n" + report}])
+            # 세션에 보관 → 자동 갱신돼도 안 사라지고, 다운로드도 가능
+            st.session_state["llm_report"] = msg.content[0].text
+            st.session_state["llm_report_at"] = gen
         except Exception as e:
             b2.error(f"LLM 호출 실패: {e}")
+
+# 생성된 LLM 보고서 표시 + .md 다운로드 (자동 갱신에도 유지)
+llm = st.session_state.get("llm_report")
+if llm:
+    st.markdown("#### 🤖 LLM 보고서 (Claude)")
+    st.caption(f"생성 {st.session_state.get('llm_report_at', '')}")
+    st.download_button("LLM 보고서 (.md) 다운로드", llm,
+                       file_name="llm_report.md", mime="text/markdown")
+    st.markdown(llm)
 
 with st.expander("규칙 기반 보고서 미리보기"):
     st.markdown(report)

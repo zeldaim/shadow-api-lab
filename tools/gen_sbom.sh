@@ -29,10 +29,17 @@ syft "$IMAGE" -o "cyclonedx-json@${CDX_SPEC}=$OUT/${SAFE}.cdx.json"
 echo "[2/2] Grype 로 취약점 대조 (생성한 SBOM 을 그대로 입력)"
 grype "sbom:$OUT/${SAFE}.cdx.json" -o table | tee "$OUT/${SAFE}.vuln.txt"
 
+# 대시보드 연동: JSON 으로도 뽑아 summary.md 생성 (부품 취약점이 대시보드에 뜨게)
+echo "[+] 대시보드용 summary.md 생성"
+grype "sbom:$OUT/${SAFE}.cdx.json" -o json > "$OUT/${SAFE}.grype.json"
+python3 "$(dirname "$0")/summarize_grype.py" "$OUT/${SAFE}.grype.json" \
+        -o "$OUT/summary.md" --image "$IMAGE" || echo "(summary 생성 실패 — python3 확인)"
+
 echo
 echo "완료:"
 echo "  SBOM(CycloneDX): $OUT/${SAFE}.cdx.json"
 echo "  취약점 표:       $OUT/${SAFE}.vuln.txt"
+echo "  대시보드 요약:   $OUT/summary.md   ← app_dashboard.py 의 'SBOM summary.md' 경로에 지정"
 echo
 echo "다음: 이 .cdx.json 을 Dependency-Track 에 올리면 지속 감시 + 대시보드."
 echo "  1) docker compose -f tools/docker-compose.dtrack.yml up -d"
