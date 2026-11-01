@@ -58,6 +58,7 @@ bash run_sim.sh
 
 ## 문서
 
+- [docs/scanning-journey.md](docs/scanning-journey.md) — **📌 총정리**: 4차원 스캐닝 · 미국 표준(NTIA/CycloneDX/VEX) · SBOM 경영진 대시보드 전 과정
 - [docs/api-security-map.md](docs/api-security-map.md) — API 보안 전체 지도 (스캐닝·미러링·SBOM·명세의 범위 구분, 그림 포함)
 - [docs/tool-comparison-method.md](docs/tool-comparison-method.md) — 웹앱 API 도구 비교법 (디스커버리·Nuclei·CycloneDX 3트랙, 표준 비교법·점검표)
 - [tools/README.md](tools/README.md) — 스캐닝 도구 비교 하네스
