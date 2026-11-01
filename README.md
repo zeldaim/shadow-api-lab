@@ -1,0 +1,57 @@
+# Shadow / Zombie API 탐지 시뮬레이션
+
+명세(인벤토리) + 능동 스캔 + 트래픽 미러링(Zeek)으로 Shadow · Zombie API를 판정하는 흐름을 로컬에서 끝까지 돌려 본다.
+실습망(pfSense)에서는 **미러링 위치와 스캐너 위치만** 바꾸면 같은 분석을 그대로 쓴다.
+
+## 구성
+
+```
+[traffic: 정상 5 · 옛 앱 1 · 공격자 1] ─┐
+[scanner: 토큰 없이 / 토큰 들고]  ──────┼─▶ [api: 8000 쇼핑몰 · 9000 옛 관리 서버]
+                                         │        │ (같은 네트워크를 엿봄 = 미러링)
+                                         │   [sniffer: tcpdump] → capture.pcap → [zeek] → http.log
+                                         └──────────────────────────────────────────────┐
+inventory/ (명세 16 + deprecated 3) ─────────────▶ analyze.py ◀── scan.json ◀───────────┘
+                                                        └─▶ report.md
+```
+
+| 파일 | 역할 |
+|---|---|
+| `app/mock_api.py` | 가짜 쇼핑몰 (팀 쇼핑몰 경로 구조 흉내, 실제 DB · 명령 실행 없음) |
+| `app/traffic.py` | 정상 · 옛 앱 · 공격자 트래픽 |
+| `app/scanner.py` | 능동 스캔 (ffuf · kiterunner 대신 시뮬레이션용) |
+| `inventory/shop-api_inventory.ndjson` | 팀 `openapi.yaml`로 만든 명세 목록 (v2 16개) |
+| `inventory/deprecated.ndjson` | v2로 대체된 옛 API (v1 2개, v0 1개) → Zombie 판정 기준 |
+| `analyze.py` | Zeek http.log + 스캔 + 인벤토리 → 판정 보고서 |
+| `run_sim.sh` | 전체 실행 |
+
+## 실행
+
+```bash
+# Docker Desktop 켜고, Git Bash에서
+bash run_sim.sh
+# → runs/<시각>/report.md
+```
+
+## 판정 규칙
+
+| 인벤토리 | 분류 |
+|---|---|
+| active | documented |
+| deprecated | **zombie** |
+| 없음 | **shadow** |
+
+| 스캔 | 미러링 | 상태 |
+|---|---|---|
+| O | X | 잠든 — 열려만 있음 → 제거 권고 |
+| O | O | 활동 중 — 누가 쓰는지 먼저 확인 |
+| X | O | 미러링으로만 발견 — 다른 포트 · 단어 목록 밖 |
+
+## 확인된 것 (2026-11-01 실행)
+
+- v1 `/users/{id}`: 활동 중 Zombie, 한 출처가 고유 ID 25개 조회 (BOLA 열거)
+- v0 `/products`: 잠든 Zombie
+- `/api/v2/debug/config`: v2 접두사 안의 Shadow → 접두사 하드코딩으로는 놓침
+- 9000번 `/api/legacy/*`: 스캐너는 못 찾고 **미러링만** 찾음
+- 토큰 없이 스캔하면 v1 아래 없는 경로 10개가 401로 '있음'처럼 보임 → 토큰 들고 재스캔으로 제거
+- 한계: 시뮬레이션 사용자가 한 컨테이너에서 나가 출처 IP가 1개 → IP + User-Agent로 구분. 실환경은 사용자 키(토큰 주인)로 묶어야 함

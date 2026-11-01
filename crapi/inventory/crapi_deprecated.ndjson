@@ -1,0 +1,2 @@
+{"endpoint_key": "POST /identity/api/auth/v2/check-otp", "service": "crapi-identity", "owner": "crAPI", "status": "deprecated", "replaced_by": "POST /identity/api/auth/v3/check-otp"}
+{"endpoint_key": "POST /identity/api/auth/v2.7/user/login-with-token", "service": "crapi-identity", "owner": "crAPI", "status": "deprecated", "replaced_by": "POST /identity/api/auth/v4.0/user/login-with-token"}

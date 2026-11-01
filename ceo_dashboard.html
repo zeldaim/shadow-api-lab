@@ -1,0 +1,100 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API 보안 현황 — 경영진 요약</title>
+<style>
+:root{--bg:#0b1020;--card:#151d2e;--line:#283347;--tx:#eaf0f8;--mut:#8ea0b8;--red:#ff5a6a;--amb:#ffb74d;--grn:#45c08a;--blu:#5b9dff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(160deg,#0b1020,#0e1526);color:var(--tx);font-family:system-ui,"Malgun Gothic",sans-serif;padding:28px;max-width:1200px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+h1{font-size:22px;font-weight:800}.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.date{color:var(--mut);font-size:12px;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.kpi .v{font-size:34px;font-weight:800;line-height:1}.kpi .t{font-size:13px;margin-top:6px}.kpi .s{color:var(--mut);font-size:11px;margin-top:2px}
+.kpi.red{border-color:var(--red)}.kpi.red .v{color:var(--red)}.kpi.amb .v{color:var(--amb)}.kpi.grn .v{color:var(--grn)}.kpi.blu .v{color:var(--blu)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+h2{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 0}
+.fn{background:#1d2740;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;font-weight:600;font-size:13px}
+.fn small{display:block;color:var(--mut);font-weight:400;font-size:11px}.fn.r{background:#331c26;border-color:var(--red);color:var(--red)}.arr{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-size:11px;font-weight:600}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.bar{position:relative;background:#1d2740;border-radius:6px;height:18px;overflow:hidden;min-width:90px}.bar i{position:absolute;inset:0 auto 0 0}.bar b{position:relative;padding-left:7px;font-size:11px;line-height:18px}
+.hi i{background:var(--red)}.mi i{background:var(--amb)}.lo i{background:var(--grn)}
+.tag{padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;color:#0b1020}.tz{background:var(--red)}.ts{background:var(--amb)}
+.rec li{margin:7px 0;font-size:13px;line-height:1.5}.rec b{color:var(--amb)}
+.foot{color:var(--mut);font-size:11px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+.pill{display:inline-block;background:#1d2740;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:11px;margin:2px;color:var(--mut)}
+</style></head><body>
+<header>
+  <div><h1>🛡️ API 보안 현황 — 경영진 요약</h1>
+  <div class="sub">Shadow / Zombie API 탐지 · 공급망(SBOM) 취약점 · 자동 점검 파이프라인</div></div>
+  <div class="date">보고 기준 2026-11-01<br>담당: API 자산·공급망 보안</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi red"><div class="v">7</div><div class="t">위험 API</div><div class="s">Shadow 4 · Zombie 3</div></div>
+  <div class="kpi amb"><div class="v">111</div><div class="t">치명 취약점</div><div class="s">High 419 · 악용확인 13</div></div>
+  <div class="kpi blu"><div class="v">60</div><div class="t">관리 대상 API</div><div class="s">쇼핑몰 16 · crAPI 44</div></div>
+  <div class="kpi grn"><div class="v">100%</div><div class="t">자동 점검</div><div class="s">CI 3회 무중단 성공</div></div>
+  <div class="kpi"><div class="v">4축</div><div class="t">탐지 커버리지</div><div class="s">명세·스캔·미러링·SBOM</div></div>
+</div>
+
+<div class="panel">
+  <h2>📊 한눈에 보는 탐지 체계</h2>
+  <div class="flow">
+    <div class="fn">명세<small>무엇을 공개했나</small></div><span class="arr">+</span>
+    <div class="fn">능동 스캔<small>무엇이 열렸나</small></div><span class="arr">+</span>
+    <div class="fn">트래픽 미러링<small>무엇이 쓰이나</small></div><span class="arr">+</span>
+    <div class="fn">SBOM<small>무엇으로 만들었나</small></div><span class="arr">=</span>
+    <div class="fn r">위험 우선순위<small>+ 자동 보고서</small></div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>🔴 즉시 조치가 필요한 API</h2>
+    <table><thead><tr><th>분류</th><th>엔드포인트</th><th>위험도</th></tr></thead><tbody>
+    <tr><td><span class="tag tz">Zombie</span></td><td class="mono">GET /api/v1/users/{id}</td><td><div class="bar hi"><i style="width:100%"></i><b>100</b></div></td></tr>
+    <tr><td><span class="tag tz">Zombie</span></td><td class="mono">GET /api/v1/diagnostics/ping</td><td><div class="bar hi"><i style="width:90%"></i><b>90</b></div></td></tr>
+    <tr><td><span class="tag ts">Shadow</span></td><td class="mono">GET /api/legacy/users</td><td><div class="bar hi"><i style="width:70%"></i><b>70</b></div></td></tr>
+    <tr><td><span class="tag ts">Shadow</span></td><td class="mono">GET /api/v2/debug/config</td><td><div class="bar mi"><i style="width:70%"></i><b>70</b></div></td></tr>
+    <tr><td><span class="tag tz">Zombie</span></td><td class="mono">GET /api/v0/products</td><td><div class="bar mi"><i style="width:60%"></i><b>60</b></div></td></tr>
+    </tbody></table>
+  </div>
+  <div class="panel">
+    <h2>💥 비즈니스 영향</h2>
+    <table><thead><tr><th>위험</th><th>의미</th></tr></thead><tbody>
+    <tr><td>개인정보 대량 유출</td><td>방치된 v1으로 전체 고객 정보 조회 가능 (BOLA)</td></tr>
+    <tr><td>서버 장악</td><td>진단 API를 통한 명령 실행 노출</td></tr>
+    <tr><td>공급망 취약점</td><td>지원종료 런타임(PHP 7.4) 위 Critical 111건</td></tr>
+    <tr><td>규제 리스크</td><td>OWASP API9(자산관리 미흡) · SBOM 제출 의무화 대비</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<div class="panel rec">
+  <h2>✅ 권고 (우선순위)</h2>
+  <ol>
+    <li><b>즉시 제거</b>: 아무도 안 쓰는 레거시 API 2개 — 영향 없이 바로 차단</li>
+    <li><b>사용처 확인 후 조치</b>: 실제 호출 중인 위험 API 3개 — 정상/공격 판별 후 인증 보강 또는 폐기</li>
+    <li><b>런타임 현대화</b>: 지원종료 베이스 이미지 교체로 Critical 취약점 일괄 해소</li>
+    <li><b>상시 자동화</b>: 명세·스캔·미러링·SBOM을 CI에 상시 연결 → 신규 Shadow API 즉시 경보</li>
+  </ol>
+</div>
+
+<div class="panel">
+  <h2>🧩 구축 역량 (완료)</h2>
+  <span class="pill">OpenAPI 명세 자동 인벤토리</span><span class="pill">API 능동 스캐닝</span>
+  <span class="pill">트래픽 미러링(Zeek)</span><span class="pill">Shadow/Zombie 자동 판정</span>
+  <span class="pill">SBOM 생성·취약점 검사 CI</span><span class="pill">실시간 대시보드</span>
+  <span class="pill">규칙 기반 자동 보고서</span><span class="pill">MSA(crAPI) 확장</span>
+</div>
+
+<div class="foot">
+  수치는 시뮬레이션 run(2026-11-01) 및 이미지 SBOM 점검(grype, DB 2026-10-29 기준) 결과. 취약점 수는 DB 갱신에 따라 변동.<br>
+  파이프라인: 명세(openapi_to_inventory) → 스캔(ffuf/Kiterunner) → 미러링(tcpdump/Zeek) → 판정(analyze) → SBOM(Syft/Grype) → 대시보드.<br>
+  기준: OWASP API Security Top 10 (2023) · CycloneDX · NTIA 최소 요소 · CISA KEV.
+</div>
+</body></html>

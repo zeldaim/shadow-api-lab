@@ -1,0 +1,88 @@
+{"index": {}}
+{"endpoint_key": "POST /identity/api/auth/signup", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/auth/login", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/auth/forget-password", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/auth/v3/check-otp", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/auth/v2/check-otp", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/auth/v4.0/user/login-with-token", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/auth/v2.7/user/login-with-token", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/v2/user/reset-password", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/v2/user/change-email", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/v2/user/verify-email-token", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /identity/api/v2/user/dashboard", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/v2/user/pictures", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/v2/user/videos", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /identity/api/v2/user/videos/{id}", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "PUT /identity/api/v2/user/videos/{id}", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "DELETE /identity/api/v2/user/videos/{id}", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /identity/api/v2/user/videos/convert_video", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "DELETE /identity/api/v2/admin/videos/{id}", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /identity/api/v2/vehicle/vehicles", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/v2/vehicle/add_vehicle", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /identity/api/v2/vehicle/{id}/location", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /identity/api/v2/vehicle/resend_email", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /community/api/v2/community/posts/{id}", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /community/api/v2/community/posts", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /community/api/v2/community/posts/{id}/comment", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /community/api/v2/community/posts/recent", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /community/api/v2/coupon/new-coupon", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /community/api/v2/coupon/validate-coupon", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/shop/products", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /workshop/api/shop/products", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /workshop/api/shop/orders", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "PUT /workshop/api/shop/orders/{id}", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/shop/orders/{id}", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/shop/orders/all", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /workshop/api/shop/orders/return_order", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /workshop/api/shop/apply_coupon", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/shop/return_qr_code", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/management/users/all", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/mechanic", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /workshop/api/merchant/contact_mechanic", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/mechanic/receive_report", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/mechanic/mechanic_report", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "GET /workshop/api/mechanic/service_requests", "service": "crapi", "owner": "crAPI", "status": "active"}
+{"index": {}}
+{"endpoint_key": "POST /workshop/api/mechanic/signup", "service": "crapi", "owner": "crAPI", "status": "active"}

@@ -1,0 +1,51 @@
+# Shadow / Zombie API 탐지 시뮬레이션
+#   api      : 가짜 쇼핑몰 (8000) + 옛 관리 서버 (9000)
+#   sniffer  : api 컨테이너의 네트워크를 그대로 엿봄 = 미러링 (tcpdump → pcap)
+#   traffic  : 정상 · 옛 앱 · 공격자 트래픽
+#   scanner  : 능동 스캔 (토큰 없이 / 토큰 들고)
+#   zeek     : pcap → http.log
+# 결과는 RUN_DIR (기본 ./runs/latest) 아래에 쌓인다.
+
+services:
+  api:
+    image: python:3.12-slim
+    command: ["python", "-u", "/app/mock_api.py"]
+    volumes:
+      - ./app:/app:ro
+    networks: [lab]
+
+  sniffer:
+    image: nicolaka/netshoot:latest
+    network_mode: "service:api"
+    command: ["tcpdump", "-i", "eth0", "-U", "-w", "/pcap/capture.pcap", "tcp port 8000 or tcp port 9000"]
+    volumes:
+      - ${RUN_DIR:-./runs/latest}:/pcap
+    depends_on: [api]
+
+  traffic:
+    image: python:3.12-slim
+    command: ["python", "-u", "/app/traffic.py"]
+    volumes:
+      - ./app:/app:ro
+    networks: [lab]
+    profiles: ["run"]
+
+  scanner:
+    image: python:3.12-slim
+    command: ["python", "-u", "/app/scanner.py", "/out/scan.json"]
+    volumes:
+      - ./app:/app:ro
+      - ${RUN_DIR:-./runs/latest}:/out
+    networks: [lab]
+    profiles: ["run"]
+
+  zeek:
+    image: zeek/zeek:latest
+    working_dir: /out/zeek
+    command: ["zeek", "-C", "-r", "/out/capture.pcap"]
+    volumes:
+      - ${RUN_DIR:-./runs/latest}:/out
+    profiles: ["analyze"]
+
+networks:
+  lab: {}
