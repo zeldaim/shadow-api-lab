@@ -55,3 +55,9 @@ bash run_sim.sh
 - 9000번 `/api/legacy/*`: 스캐너는 못 찾고 **미러링만** 찾음
 - 토큰 없이 스캔하면 v1 아래 없는 경로 10개가 401로 '있음'처럼 보임 → 토큰 들고 재스캔으로 제거
 - 한계: 시뮬레이션 사용자가 한 컨테이너에서 나가 출처 IP가 1개 → IP + User-Agent로 구분. 실환경은 사용자 키(토큰 주인)로 묶어야 함
+
+## 문서
+
+- [docs/api-security-map.md](docs/api-security-map.md) — API 보안 전체 지도 (스캐닝·미러링·SBOM·명세의 범위 구분, 그림 포함)
+- [tools/README.md](tools/README.md) — 스캐닝 도구 비교 하네스
+- `VM_구축_가이드.md` — VM에서 처음부터 끝까지 실습
