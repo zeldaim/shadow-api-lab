@@ -59,5 +59,6 @@ bash run_sim.sh
 ## 문서
 
 - [docs/api-security-map.md](docs/api-security-map.md) — API 보안 전체 지도 (스캐닝·미러링·SBOM·명세의 범위 구분, 그림 포함)
+- [docs/tool-comparison-method.md](docs/tool-comparison-method.md) — 웹앱 API 도구 비교법 (디스커버리·Nuclei·CycloneDX 3트랙, 표준 비교법·점검표)
 - [tools/README.md](tools/README.md) — 스캐닝 도구 비교 하네스
 - `VM_구축_가이드.md` — VM에서 처음부터 끝까지 실습
