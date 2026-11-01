@@ -72,6 +72,18 @@ flowchart TB
 - 우선순위 = 개수가 아니라 **RISK(severity × EPSS)**. 1등: `CVE-2025-15467` openssl, EPSS 74.8%
 - CycloneDX 2829 components = 패키지 121 + OS 1 + **파일증거 2707**. 생성: [`tools/gen_sbom.sh`](../tools/gen_sbom.sh)
 
+### 트랙 D — 미러링 (수동: 누가 실제 쓰나)
+
+능동(A·B)이 "쏴서 찾기"면 미러링은 **진짜 트래픽을 엿봐서** 실제 사용(Zombie)·다른 포트·POST전용을 잡는다. 상용 API 보안 플랫폼의 핵심 메커니즘.
+
+| 도구 | 종류 | 특성 |
+|---|---|---|
+| **tcpdump → Zeek** | 패킷캡처+HTTP파싱 (**우리 구현**) | 폐쇄망·커스텀 판정 자유, 비용 0, 인벤토리화 수동 |
+| **Akto** ⭐ | OSS API 보안 | 트래픽/eBPF로 API 자동 인벤토리 + Shadow 탐지 (돌려볼 수 있음) |
+| Salt · Noname(Akamai) · Traceable | 상용 | 미러링으로 Shadow/Zombie 자동 탐지·대시보드 (레퍼런스) |
+
+→ 우리 `tcpdump→Zeek→analyze(Shadow 판정)`은 **상용 플랫폼을 DIY로 구현한 것**. 왜 상용 안 쓰나 = 폐쇄망·비용·커스텀 판정.
+
 ---
 
 ## 3. 미국 표준 준수 (NTIA · CycloneDX)

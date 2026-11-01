@@ -1,22 +1,26 @@
 # 웹앱 API 보안 도구 — 무엇을, 왜, 어떻게 비교하나
 
-> 전제: 우리는 **웹 애플리케이션 REST API**(mock 쇼핑몰 → OWASP crAPI). 스코프 = API 스캐닝 + SBOM.
+> 전제: 우리는 **웹 애플리케이션 REST API**(mock 쇼핑몰 → OWASP crAPI). 스코프 = API 스캐닝 + 미러링 + SBOM.
 > 비중: 멘토가 짚은 **Nuclei**(취약점)와 **CycloneDX**(SBOM 표준, "DX")에 둔다.
 > 핵심 원칙: 비교는 **트랙별로** 한다. 트랙이 다르면 잣대가 다르다. 한 표에 다 섞으면 틀린 비교다.
 
 ---
 
-## 0. 세 트랙 한눈에
+## 0. 네 트랙 한눈에
 
 ```mermaid
 flowchart LR
-    T["웹앱 API 보안"] --> A["트랙 A<br/>디스커버리<br/>뭐가 열렸나"]
-    T --> B["트랙 B<br/>취약점 스캔<br/>뭐가 취약한가 ⭐Nuclei"]
+    T["웹앱 API 보안"] --> A["트랙 A<br/>디스커버리(능동)<br/>뭐가 열렸나"]
+    T --> B["트랙 B<br/>취약점 스캔(능동)<br/>뭐가 취약한가 ⭐Nuclei"]
+    T --> D["트랙 D<br/>미러링(수동)<br/>누가 실제 쓰나"]
     T --> C["트랙 C<br/>SBOM<br/>뭘로 만들었나 ⭐CycloneDX"]
     A --> AO["→ scan.json"]
     B --> BO["→ findings"]
+    D --> DO["→ http.log → Zombie"]
     C --> CO["→ CycloneDX BOM → 취약점"]
 ```
+
+> 능동(A·B)은 "내가 요청을 쏴서" 찾고, 수동(D 미러링)은 "실제 트래픽을 엿봐서" 찾는다. C(SBOM)는 부품 축. 넷은 서로 못 대체한다.
 
 ---
 
@@ -86,6 +90,21 @@ flowchart LR
 
 ---
 
+## 3-D. 트랙 D — 미러링 (수동: 누가 실제 쓰나 → `http.log`)
+
+능동(A·B)이 "내가 쏴서 찾는" 것이라면, 미러링은 **오가는 진짜 트래픽을 복사해 관찰**한다. 스캔이 못 보는 **실제 사용(Zombie)·다른 포트·POST전용·내부 east-west**를 잡는다. (상용 API 보안 플랫폼의 핵심 메커니즘이 바로 이 수동 발견이다.)
+
+| 도구 | 종류 | 쓰는 이유 | 한계 |
+|---|---|---|---|
+| **tcpdump → Zeek** | 패킷캡처 + HTTP 파싱 (**우리 구현**) | 폐쇄망·커스텀 판정에 자유, 완전 투명, 비용 0 | 직접 조립·유지, 인벤토리화 수동 |
+| **Akto** ⭐ | OSS API 보안 플랫폼 | 트래픽/eBPF로 **API 자동 인벤토리 + Shadow 탐지**, 돌려볼 수 있음 | 설치·설정 필요 |
+| Salt · Noname(Akamai) · Traceable · Cequence | **상용** API 보안 | 미러링으로 Shadow/Zombie 자동 탐지·대시보드·알림 | 라이선스·비용, 폐쇄망 반입 어려움(레퍼런스) |
+
+> 핵심 비교: **tcpdump+Zeek(DIY) vs Akto(OSS) vs 상용** = "직접 구현 vs 제품".
+> 우리가 만든 `tcpdump→Zeek→analyze(Shadow 판정)`은 **Salt·Noname이 파는 것을 직접 구현한 것** — "왜 상용 안 쓰나 = 폐쇄망·비용·커스텀 판정"이 선택 근거가 된다.
+
+---
+
 ## 4. 표준화된 비교법 (느낌이 아니라 숫자로)
 
 도구 비교가 공정하려면 **① 정답지 ② 변수 통제 ③ 숫자 지표 ④ 재현성** 네 가지가 필요하다.
@@ -96,6 +115,7 @@ flowchart LR
 |---|---|
 | 디스커버리 | mock 랩에 심은 정답(v0/products, v1/users/{id}, v1/diagnostics/ping, v2/debug/config, internal/export) / crAPI는 `crapi-openapi-spec.json`의 엔드포인트 목록 |
 | 취약점 | **crAPI 공식 challenge 목록** (crAPI는 취약점이 문서화돼 있음) |
+| 미러링 | 실제로 **호출된** Zombie/Shadow (traffic.py가 심은 정상·옛앱·공격자 호출) = 실사용 정답 |
 | SBOM | 이미지 안의 실제 매니페스트(`package.json`, `go.mod`, `pom.xml`, `requirements.txt`) = 진짜 부품 목록 |
 
 ### 4-2. 변수 통제 (같은 조건)
@@ -122,6 +142,7 @@ F1 = 2 · 정밀도 · 재현율 / (정밀도 + 재현율)
 |---|---|
 | 디스커버리 | 재현율, FP 수, 보낸 요청수, 소요 시간 |
 | 취약점 | 정밀도·재현율(challenge 대비), FP율, **커스텀 규칙 가능?**, CI 연동 |
+| 미러링 | 실사용 탐지(Zombie 재현율), **자동 인벤토리화 여부**, 배치 위치(SPAN/eBPF/사이드카), 폐쇄망 적합성, 소란도(0) |
 | SBOM | 부품 완전성(전이 의존성 포함?), CVE 재현율, KEV 커버리지, **형식 유효성**(CycloneDX 스키마 검증 통과?), 라이선스 탐지 |
 
 ### 4-5. 재현성
@@ -159,6 +180,14 @@ F1 = 2 · 정밀도 · 재현율 / (정밀도 + 재현율)
 | Trivy | | | | | | 둘다 | | X |
 | OSV-Scanner | | | | | | | | X |
 | Dependency-Track | | | | | | CycloneDX入 | | **O** |
+
+### 트랙 D. 미러링 (정답지: 실제 호출된 Zombie/Shadow)
+
+| 도구 | 버전 | 실사용탐지 | 자동인벤토리 | 배치 | 폐쇄망 | 소란도 | 비고 |
+|---|---|---|---|---|---|---|---|
+| tcpdump+Zeek | (구현) | Zombie/Shadow 실호출 | 수동(analyze.py) | SPAN/캡처 | ◎ | 0 | DIY |
+| Akto | | | O(자동) | eBPF/미러 | ○ | 0 | OSS, 미실행 |
+| 상용(Salt/Noname/Traceable) | | | O(자동) | 인라인/미러 | △ | 0 | 레퍼런스 |
 
 ---
 

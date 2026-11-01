@@ -77,6 +77,7 @@ flowchart TD
 - 오가는 **진짜 트래픽을 복사해서** 관찰만 한다. 내가 요청을 만들지 않는다.
 - 수동(passive): 조용하다. 실제 사용자·공격자의 **행동**이 보인다(누가 ID 25개를 훑었나 등).
 - 내 랩: `tcpdump → Zeek(http.log)` → 실무: pfSense SPAN 포트 / Suricata → pcap → Zeek.
+- **제품군(수동 발견)**: OSS **Akto**(트래픽/eBPF로 API 자동 인벤토리 + Shadow 탐지), 상용 **Salt · Noname(Akamai) · Traceable · Cequence**. → 우리 `tcpdump→Zeek→analyze`가 이들의 **DIY판**(폐쇄망·비용·커스텀 판정이 직접 구현의 이유).
 
 ### 3-4. "뭘로 만들었나" — SBOM
 
@@ -198,6 +199,7 @@ flowchart TD
 | 일(질문) | 대표 도구 | 비고 |
 |---|---|---|
 | 디스커버리(열림) | **ffuf**, **Kiterunner**, ZAP(spider), InQL(GraphQL) | → `scan.json` |
+| 미러링(실사용) | **tcpdump→Zeek**, **Akto**(OSS), Arkime, Suricata, Hubble(eBPF) / 상용 Salt·Noname·Traceable | → `http.log` → Zombie |
 | 취약점 스캔 | **Nuclei**(템플릿), ZAP(active), SQLmap, SSRFmap, GraphQLmap | → findings |
 | 퍼징 | Wfuzz, APIFuzzer | 경계값·이상입력 |
 | 인증·JWT | **jwt_tool**, Burp JWT Editor, Autorize(IDOR) | 토큰 공격 |
