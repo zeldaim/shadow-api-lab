@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# SBOM 생성 + 취약점 대조 (트랙 C — CycloneDX 중심)
+#
+# 흐름: 컨테이너 이미지 --(Syft)--> CycloneDX BOM --(Grype)--> 취약점 목록
+#        그리고 BOM 을 Dependency-Track 에 올리면 지속 감시가 된다.
+#
+# 사용:
+#   bash tools/gen_sbom.sh crapi/crapi-identity:latest           # 이미지 하나
+#   bash tools/gen_sbom.sh crapi/crapi-identity:latest runs/sbom # 출력 폴더 지정
+#
+# 필요 도구(한 번 설치):
+#   Syft:  curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+#   Grype: curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
+#   (대안) Trivy 올인원 / cdxgen(CycloneDX 공식 생성기)
+set -euo pipefail
+
+IMAGE="${1:?사용법: bash tools/gen_sbom.sh <이미지> [출력폴더]}"
+OUT="${2:-runs/sbom}"
+mkdir -p "$OUT"
+SAFE=$(echo "$IMAGE" | tr '/:' '__')
+
+echo "[1/2] Syft 로 CycloneDX SBOM 생성: $IMAGE"
+# CycloneDX(JSON) = OWASP 표준. SPDX 가 필요하면 -o spdx-json 도 함께.
+syft "$IMAGE" -o "cyclonedx-json=$OUT/${SAFE}.cdx.json"
+
+echo "[2/2] Grype 로 취약점 대조 (생성한 SBOM 을 그대로 입력)"
+grype "sbom:$OUT/${SAFE}.cdx.json" -o table | tee "$OUT/${SAFE}.vuln.txt"
+
+echo
+echo "완료:"
+echo "  SBOM(CycloneDX): $OUT/${SAFE}.cdx.json"
+echo "  취약점 표:       $OUT/${SAFE}.vuln.txt"
+echo
+echo "다음: 이 .cdx.json 을 Dependency-Track 에 올리면 지속 감시 + 대시보드."
+echo "  1) docker compose -f tools/docker-compose.dtrack.yml up -d"
+echo "  2) http://localhost:8082 접속 → 로그인(admin/admin) → 프로젝트 생성"
+echo "  3) 프로젝트에 BOM 업로드 (UI 또는 API /api/v1/bom)"

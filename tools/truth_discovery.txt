@@ -1,0 +1,15 @@
+# 디스커버리 정답지 (mock 랩, 포트 8000) — 108경로 워드리스트로 '실제로 열리는' 8개 전체.
+# 형식: METHOD /정규화된/경로  (analyze.normalize 기준: 숫자 ID → {id})
+# 9000번 legacy 는 스캔 대상 밖(미러링 전용)이라 제외.
+
+# --- 핵심(shadow/zombie): 이걸 놓치면 치명적 ---
+GET /api/v0/products
+GET /api/v1/users/{id}
+GET /api/v1/diagnostics/ping
+GET /api/v2/debug/config
+GET /api/internal/export
+
+# --- 정상 문서화 API (열려 있는 게 맞음, 오탐 아님) ---
+GET /api/v2/products
+GET /api/v2/products/{id}
+GET /api/v2/cart

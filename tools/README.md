@@ -28,6 +28,11 @@
 |---|---|
 | `ffuf_to_scan.py` | ffuf json 두 개(토큰 없이/들고) → scan.json |
 | `wordlist_api_lab.txt` | scanner.py 와 동일한 108경로 (도구만 바꿔 공정 비교용) |
+| `compare_scan.py` | scan.json 여러 개 비교 → 도구별 차이 + TP/FP/재현율/F1 |
+| `truth_discovery.txt` | 디스커버리 정답지(실제 열린 8경로) |
+| `gen_sbom.sh` | 이미지 → CycloneDX SBOM(Syft) → 취약점(Grype) |
+| `docker-compose.dtrack.yml` | OWASP Dependency-Track (CycloneDX 지속 감시) |
+| `../nuclei-templates/` | Nuclei 커스텀 템플릿 (예: shadow-debug-config) |
 
 ## 열림 탐지 비교 (같은 워드리스트로)
 

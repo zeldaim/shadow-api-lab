@@ -1,0 +1,50 @@
+# Nuclei 커스텀 템플릿 (트랙 B — 취약점/노출 탐지)
+#
+# 목적: v2 접두사 안에 숨은 디버그 설정 엔드포인트(= 명세에 없는 Shadow API)를 탐지.
+#   mock_api.py 가 /api/v2/debug/config 에서 내부 DB 주소를 노출한다.
+#   "v2는 안전하다"는 가정(접두사 하드코딩)으로는 놓치는 것을, 템플릿으로 콕 집어 잡는다.
+#
+# 실행:
+#   nuclei -u http://127.0.0.1:8000 -t nuclei-templates/shadow-debug-config.yaml
+#   # 여러 타깃: nuclei -l targets.txt -t nuclei-templates/ -je out.json   (JSON 출력)
+#
+# 이게 "커스텀 템플릿"의 요점: 우리 도메인 고유 위험을 YAML 로 코드화 → 자동·반복 점검.
+
+id: shadow-debug-config
+
+info:
+  name: Shadow API - 노출된 v2 디버그 설정
+  author: zeldaim
+  severity: high
+  description: |
+    v2 접두사 안에 숨은 디버그 설정 엔드포인트. 명세(openapi)에 없는 Shadow API 이며
+    내부 DB 호스트 등 설정 정보를 인증 없이 노출한다.
+  reference:
+    - https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/
+  tags: shadow,api,exposure,owasp-api9
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/v2/debug/config"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        condition: and
+        words:
+          - "db_host"
+          - "debug"
+
+    # 노출된 내부 호스트 값을 결과에 뽑아 보여줌 (근거 제시)
+    extractors:
+      - type: regex
+        part: body
+        group: 1
+        regex:
+          - '"db_host"\s*:\s*"([^"]+)"'

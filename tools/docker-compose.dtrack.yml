@@ -1,0 +1,39 @@
+# OWASP Dependency-Track — CycloneDX BOM 지속 감시 플랫폼 (트랙 C ⭐)
+#
+# BOM 을 올리면: 취약점 지속 모니터링 · 대시보드 · 정책 · 알림.
+# → "반복 취약점 점검 + 경영진 대시보드" 계획이 이 도구로 바로 된다.
+#
+# 실행:  docker compose -f tools/docker-compose.dtrack.yml up -d
+# 접속:  프론트엔드 http://localhost:8082   (API 서버 http://localhost:8081)
+# 최초 로그인: admin / admin  (첫 로그인 때 비밀번호 변경 요구됨)
+#
+# ⚠️ 메모리: apiserver 가 넉넉한 RAM(권장 ~4GB 이상)을 쓴다. crAPI 와 동시에 띄우면
+#    VM 메모리가 부족할 수 있으니, SBOM 실습 때는 crAPI 를 잠깐 내리고 돌리는 걸 권장.
+# ⚠️ 이미지 태그는 예시다. pull 이 안 되면 Docker Hub(dependencytrack/apiserver)에서
+#    현재 stable 태그를 확인해 VERSION 을 바꾼다.
+
+services:
+  dtrack-apiserver:
+    image: dependencytrack/apiserver:${DTRACK_VERSION:-4.12.0}
+    deploy:
+      resources:
+        limits:
+          memory: 4608m
+    environment:
+      - ALPINE_DATABASE_MODE=external_h2   # 랩용 내장 DB (운영은 PostgreSQL 권장)
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - dtrack-data:/data
+    restart: unless-stopped
+
+  dtrack-frontend:
+    image: dependencytrack/frontend:${DTRACK_VERSION:-4.12.0}
+    environment:
+      - API_BASE_URL=http://localhost:8081
+    ports:
+      - "127.0.0.1:8082:8080"
+    restart: unless-stopped
+
+volumes:
+  dtrack-data: {}
