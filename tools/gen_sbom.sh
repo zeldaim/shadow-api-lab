@@ -21,7 +21,10 @@ SAFE=$(echo "$IMAGE" | tr '/:' '__')
 
 echo "[1/2] Syft 로 CycloneDX SBOM 생성: $IMAGE"
 # CycloneDX(JSON) = OWASP 표준. SPDX 가 필요하면 -o spdx-json 도 함께.
-syft "$IMAGE" -o "cyclonedx-json=$OUT/${SAFE}.cdx.json"
+# 스펙 버전을 @1.5 로 고정: 최신 Syft 는 1.7 로 뽑는데 Dependency-Track 4.12 는
+# 1.6 까지만 읽어 업로드가 400 난다. 1.5 는 DT·대부분 도구가 다 지원(내용 동일).
+CDX_SPEC="${CDX_SPEC:-1.5}"
+syft "$IMAGE" -o "cyclonedx-json@${CDX_SPEC}=$OUT/${SAFE}.cdx.json"
 
 echo "[2/2] Grype 로 취약점 대조 (생성한 SBOM 을 그대로 입력)"
 grype "sbom:$OUT/${SAFE}.cdx.json" -o table | tee "$OUT/${SAFE}.vuln.txt"
