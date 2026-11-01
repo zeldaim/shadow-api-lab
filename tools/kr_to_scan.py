@@ -17,8 +17,10 @@ import json
 import re
 from urllib.parse import urlsplit
 
-# METHOD  STATUS [ ... ] URL   (앞뒤 공백·컬러코드 허용)
-LINE = re.compile(r"^\s*([A-Z]+)\s+(\d{3})\s+\[[^\]]*\]\s+(\S+)")
+# kr 는 화면에 ANSI 색상 코드를 넣는다. tee 로 저장하면 파일에 그게 남아 파싱을 막는다.
+ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+# METHOD  STATUS [ ... ] URL   (앞 공백·잔여문자 허용, 줄 어디서든 매칭)
+LINE = re.compile(r"\b([A-Z]+)\s+(\d{3})\s+\[[^\]]*\]\s+(https?://\S+)")
 
 
 def parse(path):
@@ -26,7 +28,8 @@ def parse(path):
     out = {}
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
-            m = LINE.match(line)
+            line = ANSI.sub("", line)          # 색상 코드 제거
+            m = LINE.search(line)              # 줄 어디서든 찾기
             if not m:
                 continue
             method, status, url = m.group(1), int(m.group(2)), m.group(3)
