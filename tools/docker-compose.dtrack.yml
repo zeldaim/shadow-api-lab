@@ -7,6 +7,14 @@
 # 접속:  프론트엔드 http://localhost:8082   (API 서버 http://localhost:8081)
 # 최초 로그인: admin / admin  (첫 로그인 때 비밀번호 변경 요구됨)
 #
+# 🪟 Windows 호스트 등 '다른 머신'에서 VM 으로 접속할 때:
+#   기본은 보안상 127.0.0.1(=VM 안에서만). 밖에서 열려면 아래처럼 env 로 오버라이드.
+#   VM IP 확인:  hostname -I   (예: 192.168.56.10)
+#   DTRACK_BIND=0.0.0.0 DTRACK_HOST=192.168.56.10 \
+#     docker compose -f tools/docker-compose.dtrack.yml up -d
+#   그 뒤 호스트 브라우저에서  http://192.168.56.10:8082
+#   (프론트가 호출하는 API_BASE_URL 도 VM IP 로 맞춰져야 로그인이 됨 → DTRACK_HOST 가 그 역할)
+#
 # ⚠️ 메모리: apiserver 가 넉넉한 RAM(권장 ~4GB 이상)을 쓴다. crAPI 와 동시에 띄우면
 #    VM 메모리가 부족할 수 있으니, SBOM 실습 때는 crAPI 를 잠깐 내리고 돌리는 걸 권장.
 # ⚠️ 이미지 태그는 예시다. pull 이 안 되면 Docker Hub(dependencytrack/apiserver)에서
@@ -22,7 +30,7 @@ services:
     environment:
       - ALPINE_DATABASE_MODE=external_h2   # 랩용 내장 DB (운영은 PostgreSQL 권장)
     ports:
-      - "127.0.0.1:8081:8080"
+      - "${DTRACK_BIND:-127.0.0.1}:8081:8080"
     volumes:
       - dtrack-data:/data
     restart: unless-stopped
@@ -30,9 +38,10 @@ services:
   dtrack-frontend:
     image: dependencytrack/frontend:${DTRACK_VERSION:-4.12.0}
     environment:
-      - API_BASE_URL=http://localhost:8081
+      # 브라우저가 호출할 API 주소. 다른 머신에서 접속하면 VM IP 로 맞춰야 로그인됨.
+      - API_BASE_URL=http://${DTRACK_HOST:-localhost}:8081
     ports:
-      - "127.0.0.1:8082:8080"
+      - "${DTRACK_BIND:-127.0.0.1}:8082:8080"
     restart: unless-stopped
 
 volumes:
