@@ -19,7 +19,6 @@ import sys
 import streamlit as st
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
 import analyze       # noqa: E402
 import dashboard as D  # noqa: E402  (build_rows, parse_sbom_summary, risk, render_report)
 
@@ -41,10 +40,6 @@ scan = st.sidebar.text_input("scan.json", os.path.join(run, "scan.json"))
 inv_dir = st.sidebar.text_input("인벤토리 폴더", os.path.join(LAB, "inventory"))
 sbom = st.sidebar.text_input("SBOM summary.md (선택)",
                              os.path.join(LAB, "sbom", "summary.md"))
-sbom_cdx = st.sidebar.text_input("SBOM CycloneDX JSON (그래프, 선택)",
-                                 os.path.join(LAB, "sample", "sbom", "team_one-image.cdx.json"))
-sbom_grype = st.sidebar.text_input("Grype JSON (취약 색칠, 선택)",
-                                   os.path.join(LAB, "sample", "sbom", "team_one-image.grype.json"))
 exclude_ua = st.sidebar.text_input("제외할 UA (스캐너)", "lab-scanner")
 title = st.sidebar.text_input("제목", "Shadow API 통합 대시보드")
 
@@ -105,28 +100,6 @@ else:
 if trap:
     st.warning(f"스캔 함정 {len(trap)}개 — 토큰 없이는 '있음'처럼 보이지만 토큰 들면 404: "
                + ", ".join(f"`{t['path']}`" for t in trap[:10]))
-
-# ---------- 부품 의존성 그래프 (SBOM) ----------
-if os.path.exists(sbom_cdx):
-    import streamlit.components.v1 as components
-    import sbom_graph as SG  # tools/sbom_graph.py
-    st.subheader("부품 의존성 그래프 (SBOM)")
-    grype_in = sbom_grype if os.path.exists(sbom_grype) else None
-    full = SG.build_graph(sbom_cdx, grype_in)
-    # 취약 부품을 심각도 순으로 맨 앞에, 나머지는 이름순
-    vuln_first = sorted((c for c in full["nodes"] if not c.get("root")),
-                        key=lambda c: (SG.SEV_ORDER.index(c["sev"]) if c["sev"] else 99, c["name"]))
-    names = list(dict.fromkeys(c["name"] for c in vuln_first))
-    f1, f2 = st.columns([2, 1])
-    focus = f1.selectbox("이 부품을 누가 끌고 왔나 (상위 경로만 보기)", ["(전체)"] + names)
-    only_vuln = f2.toggle("취약 부품 + 상위 경로만", value=False, disabled=not grype_in)
-    g = (SG.build_graph(sbom_cdx, grype_in, only_vuln, None if focus == "(전체)" else focus)
-         if (only_vuln or focus != "(전체)") else full)
-    s = g["stats"]
-    st.caption(f"부품 {s['components']} · 관계 {s['edges']} · 취약 부품 {s['vulnerable']} "
-               + (" ".join(f"{k} {v}" for k, v in s["by_sev"].most_common()) if s["grype"]
-                  else "· Grype JSON 없음 → 색칠 없이 관계만 표시"))
-    components.html(SG.render_html(g, height=600), height=640)
 
 # ---------- 보고서 ----------
 st.subheader("자동 보고서")
