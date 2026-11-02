@@ -1,0 +1,19 @@
+# 소스 기준 실제 열린 API (method path) — 스캔 결과 채점용 정답지
+DELETE /api/v2/cart
+DELETE /api/v2/cart/{id}
+GET /api/v1/diagnostics/ping
+GET /api/v1/users/{id}
+GET /api/v2/cart
+GET /api/v2/orders/me
+GET /api/v2/orders/{id}
+GET /api/v2/products
+GET /api/v2/products/search
+GET /api/v2/products/{id}
+GET /api/v2/users/me
+PATCH /api/v2/cart/{id}
+PATCH /api/v2/users/me
+POST /api/v2/cart
+POST /api/v2/login
+POST /api/v2/orders
+POST /api/v2/orders/{id}/cancel
+POST /api/v2/signup

@@ -80,6 +80,7 @@ streamlit run app_dashboard.py
 - [docs/scanning-journey.md](docs/scanning-journey.md) — **📌 총정리**: 4차원 스캐닝 · 미국 표준(NTIA/CycloneDX/VEX) · SBOM 경영진 대시보드 전 과정
 - [docs/api-security-map.md](docs/api-security-map.md) — API 보안 전체 지도 (스캐닝·미러링·SBOM·명세의 범위 구분, 그림 포함)
 - [docs/scanning-behind-pfsense.md](docs/scanning-behind-pfsense.md) — 방화벽(pfSense) 뒤에서의 스캐닝: 스캐너 위치가 Shadow 탐지 결과를 결정
+- [docs/team-one-source-shadow.md](docs/team-one-source-shadow.md) — **실제 쇼핑몰(team_one) 소스 기준 Shadow 판정**: 코드 라우트 18 ⊖ 명세 16 = Shadow 2 (v1 BOLA·RCE)
 - [docs/sbom-dependency-graph.md](docs/sbom-dependency-graph.md) — SBOM 부품 의존성 그래프: DT vs Grafana, Syft vs cdxgen, 취약 부품 경로(`tools/sbom_graph.py`)
 - [docs/tool-comparison-method.md](docs/tool-comparison-method.md) — 웹앱 API 도구 비교법 (디스커버리·Nuclei·미러링·CycloneDX 4트랙, 표준 비교법·점검표)
 - [tools/README.md](tools/README.md) — 스캐닝 도구 비교 하네스

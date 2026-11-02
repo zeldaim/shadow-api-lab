@@ -31,6 +31,7 @@
 | `compare_scan.py` | scan.json 여러 개 비교 → 도구별 차이 + TP/FP/재현율/F1 |
 | `truth_discovery.txt` | 디스커버리 정답지(실제 열린 8경로) |
 | `gen_sbom.sh` | 이미지 → CycloneDX SBOM(Syft) → 취약점(Grype) |
+| `routes_from_source.py` | 소스(PHP) 라우트 ⊖ openapi.yaml → Shadow 판정 + 스캔 채점용 truth.txt (서버 없이) |
 | `sbom_graph.py` | CycloneDX(+Grype) → 부품 의존성 그래프 HTML (취약=빨강, `--focus` 경로) |
 | `docker-compose.dtrack.yml` | OWASP Dependency-Track (CycloneDX 지속 감시) |
 | `../nuclei-templates/` | Nuclei 커스텀 템플릿 (예: shadow-debug-config) |

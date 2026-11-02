@@ -1,0 +1,110 @@
+[
+ {
+  "method": "POST",
+  "path": "/api/v2/signup",
+  "auth": false,
+  "where": "public/api/index.php:85"
+ },
+ {
+  "method": "POST",
+  "path": "/api/v2/login",
+  "auth": false,
+  "where": "public/api/index.php:86"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/users/me",
+  "auth": true,
+  "where": "public/api/index.php:87"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/v2/users/me",
+  "auth": true,
+  "where": "public/api/index.php:88"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/products",
+  "auth": false,
+  "where": "public/api/index.php:90"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/products/search",
+  "auth": false,
+  "where": "public/api/index.php:92"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/products/{id}",
+  "auth": false,
+  "where": "public/api/index.php:93"
+ },
+ {
+  "method": "POST",
+  "path": "/api/v2/orders",
+  "auth": true,
+  "where": "public/api/index.php:95"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/orders/me",
+  "auth": true,
+  "where": "public/api/index.php:96"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/orders/{id}",
+  "auth": true,
+  "where": "public/api/index.php:98"
+ },
+ {
+  "method": "POST",
+  "path": "/api/v2/orders/{id}/cancel",
+  "auth": true,
+  "where": "public/api/index.php:99"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/cart",
+  "auth": true,
+  "where": "public/api/index.php:102"
+ },
+ {
+  "method": "POST",
+  "path": "/api/v2/cart",
+  "auth": true,
+  "where": "public/api/index.php:103"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v2/cart",
+  "auth": true,
+  "where": "public/api/index.php:104"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/v2/cart/{id}",
+  "auth": true,
+  "where": "public/api/index.php:105"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v2/cart/{id}",
+  "auth": true,
+  "where": "public/api/index.php:106"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/users/{id}",
+  "auth": true,
+  "where": "public/api/v1/index.php:77"
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/ping",
+  "auth": true,
+  "where": "public/api/v1/index.php:79"
+ }
+]
