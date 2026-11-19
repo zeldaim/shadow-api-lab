@@ -75,6 +75,29 @@ streamlit run app_dashboard.py
 - 토큰 없이 스캔하면 v1 아래 없는 경로 10개가 401로 '있음'처럼 보임 → 토큰 들고 재스캔으로 제거
 - 한계: 시뮬레이션 사용자가 한 컨테이너에서 나가 출처 IP가 1개 → IP + User-Agent로 구분. 실환경은 사용자 키(토큰 주인)로 묶어야 함
 
+## 만든 기록 — 트래픽 기반 API 발견 (커밋 시각, 한국 시간)
+
+상용 API 보안 플랫폼(Salt Security · Noname 등)이 쓰는 **트래픽 미러링 기반 API 발견**을 직접 구현한 것이 이 레포의 출발점이다. 날짜는 커밋이 증명한다.
+
+| 시각 | 커밋 | 내용 |
+|---|---|---|
+| 2026-11-01 17:29 | [`cd827f1`](https://github.com/zeldaim/shadow-api-lab/commit/cd827f1) | 명세 · 능동 스캔 · **미러링(tcpdump → Zeek http.log)** 을 합쳐 Shadow · Zombie 를 판정하는 파이프라인 (`analyze.py`, `app/traffic.py`) |
+| 2026-11-01 17:46 | [`92d5cc7`](https://github.com/zeldaim/shadow-api-lab/commit/92d5cc7) | 스캐닝 도구 비교 하네스 |
+| 2026-11-01 19:18 | [`7242f2c`](https://github.com/zeldaim/shadow-api-lab/commit/7242f2c) | 도구 비교법 — 트랙 D 미러링: "tcpdump → Zeek → analyze 는 상용 플랫폼이 파는 것을 직접 구현한 것" |
+| 2026-11-01 21:15 | [`6b64079`](https://github.com/zeldaim/shadow-api-lab/commit/6b64079) | Kiterunner 결과 → 같은 판정기 입력으로 |
+| 2026-11-03 ~ | [api-security-supply-chain `standardize/inventory/`](https://github.com/zeldaim/api-security-supply-chain/tree/main/standardize/inventory) | 이어서 **4출처 자산 인벤토리**: 선언 명세 · 설정 · 로그 관측 · 블랙박스 스캔(soft-404 보정, 초당 10건 제한) → CycloneDX 1.6 하나로 + 승인 · 되돌리기 · 매일 실행 |
+
+**트래픽에서 API 를 찾는 세 방식 — 무엇이 다른가**
+
+| | 네트워크 미러링 (이 레포) | 프록시 기록 → 명세 생성 (예: mitmproxy2swagger) | 능동 스캔 (`app/scanner.py`, ffuf · Kiterunner) |
+|---|---|---|---|
+| 어디서 보나 | 스위치 미러 · 패킷 캡처 — 트래픽 경로를 바꾸지 않음 | 트래픽이 프록시를 지나가게 해야 함 (HTTPS 면 복호화) | 밖에서 직접 요청 |
+| 찾는 것 | 실제로 쓰이는 API · 다른 포트 · 내부 east-west | 실제로 쓰이는 API + 요청 · 응답 모양(스키마) | 열려 있지만 아무도 안 쓰는 API |
+| 놓치는 것 | 트래픽에 안 나온 API | 트래픽에 안 나온 API · 프록시를 안 지나간 트래픽 | 단어 목록 밖 경로 · 다른 포트 |
+| 이 레포에서 확인 | 9000번 `/api/legacy/*` 는 **미러링만** 찾음 | — | 잠든 Zombie(v0 `/products`)는 **스캔만** 찾음 |
+
+→ 한 방식만으로는 빈칸이 생긴다. 그래서 판정기는 처음부터 **스캔 × 미러링 교차**로 잠든 · 활동 중 · 미러링으로만 발견을 나눈다 (위 "판정 규칙").
+
 ## 문서
 
 - [docs/scanning-journey.md](docs/scanning-journey.md) — **📌 총정리**: 4차원 스캐닝 · 미국 표준(NTIA/CycloneDX/VEX) · SBOM 경영진 대시보드 전 과정
