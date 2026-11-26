@@ -4,7 +4,7 @@
 > 스캐닝은 한 단계가 아니라 **네 개의 차원**이라는 것을 도구로 직접 확인하고,
 > 미국 표준(NTIA·CycloneDX)에 맞춰 SBOM을 만들고, 경영진용 지속감시 대시보드까지 세운 전 과정.
 
-작성 기준일: 2026-11-02 · 리포지토리: `shadow-api-lab`
+작성 기준일: 2026-11-02 · **갱신: 2026-11-26** (타임라인·링크·현재 상태·이후 이어진 곳 — 본문 §0~§5의 실험 내용과 수치는 11-02 그대로) · 리포지토리: `shadow-api-lab`
 
 ---
 
@@ -39,6 +39,7 @@ flowchart TB
 
 > 이 넷은 서로를 대체하지 못한다. 디스커버리는 "내가 노출한 것", SBOM은 "내가 안 짰지만 실린 것", 미러링은 "스캔에 안 잡히는 실사용"을 본다.
 > 자세히: [`docs/api-security-map.md`](api-security-map.md)
+> 스캐너를 **어디에 두느냐**도 변수다 — 방화벽·WAF 뒤에서는 찾는 Shadow 가 달라진다: [`docs/scanning-behind-pfsense.md`](scanning-behind-pfsense.md)
 
 ---
 
@@ -140,7 +141,7 @@ flowchart TB
 
 ---
 
-## 6. git 진행 타임라인 (어제 이후 포함)
+## 6. git 진행 타임라인 (갱신: 2026-11-26까지)
 
 | 커밋 | 날짜 | 내용 |
 |---|---|---|
@@ -155,8 +156,17 @@ flowchart TB
 | `d4db172` | 11-01 | Nuclei BOLA 템플릿 |
 | **`586065a`** | **11-02** | **dtrack 외부 호스트 접속(DTRACK_BIND/DTRACK_HOST env)** |
 | **`2133ef1`** | **11-02** | **SBOM CycloneDX 스펙 1.5 고정 (Dependency-Track 호환)** |
+| `72caa31` | 11-02 | 이 문서(스캐닝 총정리) 추가 |
+| `cda741b` | 11-02 | docs: pfSense 뒤에서 스캔 — 스캐너 위치가 찾는 Shadow 를 정한다 |
+| `624662d` | 11-02 | docs(pfsense): WAF 확인된 스캔 전략 (origin 직접 스캔 · 보정 · WAF 커버리지 차이) |
+| `9ce2846` | 11-02 | 대시보드에 SBOM 연결 · 저장 가능한 LLM 보고서 · 데모 샘플 |
+| `7fdcf43` | 11-02 | 문서 전체에 미러링(수동)을 4번째 차원·트랙으로 반영 |
+| `bba7fbc` | 11-03 | SBOM 부품 의존성 그래프 (`tools/sbom_graph.py` + 대시보드 탭 + 문서) |
+| `276de21` | 11-03 | 실제 쇼핑몰(team_one) 소스 기준 Shadow 판정 추가 |
+| `ccff87a` | 11-03 | api-bom 중복 작업을 정리예정 트랙으로 분리 (위 두 작업의 파일이 정리예정 폴더로 **경로가 옮겨짐**) |
+| `46b4a59` | 11-19 | README: 만든 기록(커밋 시각) · 트래픽에서 API 를 찾는 세 방식 비교 |
 
-**어제 이후(11-02) 추가분**: Dependency-Track을 실제로 세우며 만난 두 현실 — ① 다른 머신(호스트) 접속을 위한 바인딩 파라미터화, ② 최신 Syft(스펙 1.7)와 DT(1.6까지) 간 **포맷 버전 충돌**을 1.5 고정으로 해결. (+ 이 총정리 문서)
+**11-02 추가분**: Dependency-Track을 실제로 세우며 만난 두 현실 — ① 다른 머신(호스트) 접속을 위한 바인딩 파라미터화, ② 최신 Syft(스펙 1.7)와 DT(1.6까지) 간 **포맷 버전 충돌**을 1.5 고정으로 해결. (+ 이 총정리 문서)
 
 ---
 
@@ -165,6 +175,22 @@ flowchart TB
 **결론**: 스캐닝 = 4차원(열림·뚫림·사용·부품). 각 차원을 도구로 확인 → 공통 포맷으로 통일 → 한 자리에서 연관 판정 → 미국 표준(NTIA/CycloneDX/VEX)에 맞춘 SBOM → 경영진 지속감시 대시보드. 전부 상용이 아닌 파이썬 + OSS로.
 
 **다음**:
-- [ ] Dependency-Track: NVD API 키 + OSS Index 토큰 넣고 미러링 → BOM 재업로드 → 510 CVE·Risk Score 채우기 → VEX 판정 실습
-- [ ] Kiterunner `internal/export` 누락 원인: `-v debug` 로그 확인
-- [ ] crAPI 단계: 4차원을 진짜 MSA 타겟에 재적용 (워드리스트 파워·다단계 Nuclei·이미지별 SBOM)
+- [ ] *(2026-11-26 기준 이 레포의 이후 커밋에 기록 없음)* Dependency-Track: NVD API 키 + OSS Index 토큰 넣고 미러링 → BOM 재업로드 → 510 CVE·Risk Score 채우기 → VEX 판정 실습
+- [ ] *(이후 기록 없음)* Kiterunner `internal/export` 누락 원인: `-v debug` 로그 확인
+- [ ] *(이 레포에서는 안 함. 이후 룰 자동 생성 · 행위 ML 은 crAPI · VAmPI · DVRA · PetClinic 에서 재검증한 기록이 [api-security-supply-chain `verify/`](https://github.com/zeldaim/api-security-supply-chain/tree/main/verify) 에 있다 — 단 4차원 전체(Nuclei · SBOM 포함)를 다시 적용한 것은 아니다)* crAPI 단계: 4차원을 진짜 MSA 타겟에 재적용 (워드리스트 파워·다단계 Nuclei·이미지별 SBOM)
+
+---
+
+## 8. 이 문서 이후 — 트랙이 이어진 곳 (2026-11-26 기준)
+
+이 레포의 내용은 11-02 이후 대부분 아래 레포들로 이어졌다. **이 표는 갱신 시점에 각 레포를 읽어서 적은 것**이고, 이 레포 자체의 실험 결과(§2~§4)는 바뀌지 않았다.
+
+| 이 문서의 트랙 | 이어진 곳 | 이후 상태 |
+|---|---|---|
+| ① 디스커버리 · ③ 미러링 → **자산 인벤토리** | [api-security-supply-chain `standardize/inventory/`](https://github.com/zeldaim/api-security-supply-chain/tree/main/standardize/inventory) (4출처), [api-defense-lab](https://github.com/zeldaim/api-defense-lab) `inventory` 모듈 | 미러링 · 프록시 · 스캔 **세 방식 비교 벤치마크(v0.2)는 아직 안 했다**([api-defense-lab #3](https://github.com/zeldaim/api-defense-lab/issues/3)) |
+| 판정 결과 → **탐지 룰** | api-security-supply-chain (API-BOM → OpenAPI 허용 목록 → Wazuh 룰 자동 생성), api-defense-lab (Sigma 룰 + 채점기) | 명세에서 룰을 자동 생성하고 라벨 로그로 채점 |
+| ④ SBOM (Syft → Grype) | 같은 흐름을 **이미지 점검**에 재사용: [airgap-rag-lab `supply-chain/`](https://github.com/zeldaim/airgap-rag-lab/tree/main/supply-chain), [reservoir-rtu-lab `supply-chain/`](https://github.com/zeldaim/reservoir-rtu-lab/tree/main/supply-chain) | 다이제스트·해시 고정 + cosign 서명. 스캐너 일치 건수(이 문서의 "510 CVE" 같은 값)는 **악용 가능성이 아니라**는 한계를 명시했고, 스캔이 찾은 starlette High 3건은 의존성을 올려 0건으로 만들었다 |
+| 경영진 요약 · LLM 보고서 (§5) | reservoir-rtu-lab 의 AI 사고 리포트(`risk_floor`), airgap-rag-lab 의 알럿 트리아지와 보안 시험 | "수치만 LLM 에 보내 문장을 쓰게 한다"는 이 문서의 설계가 맞는 방향이었다: LLM 에 **판정**을 맡기면 알럿 필드의 지시문으로 뒤집힌다(3/3). 수치와 판정은 코드, 문장은 LLM |
+| 전체 지도 | [airgap-rag-lab `docs/topology.md`](https://github.com/zeldaim/airgap-rag-lab/blob/main/docs/topology.md) | 레포 사이의 관계와 목표 구조 |
+
+**이 문서 본문의 숫자를 다시 쓸 때 주의**: ① `python:3.9-slim` 121 패키지 / 510 CVE 는 11-02 시점 스캔 결과이고 이후 다시 안 돌렸다. ② 위 "510 CVE"는 도달성(reachability) 평가 전의 값이다 — VEX 로 줄이는 단계는 이 레포에서 끝내지 못했다(§4, §7).
