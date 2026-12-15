@@ -1,0 +1,30 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/v1/nope",
+  "port": 8000,
+  "status_noauth": 401,
+  "status_auth": 404
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/users/1",
+  "port": 8000,
+  "status_noauth": 401,
+  "status_auth": 200
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/products",
+  "port": 8000,
+  "status_noauth": 200,
+  "status_auth": 200
+ },
+ {
+  "method": "GET",
+  "path": "/api/zzz/none",
+  "port": 8000,
+  "status_noauth": 404,
+  "status_auth": 404
+ }
+]

@@ -1,0 +1,7 @@
+GET     200 [    197,   24,   1] http://127.0.0.1:8000/api/v0/products
+GET     404 [     49,    4,   1] http://127.0.0.1:8000/api/v1/users
+GET     200 [    113,   12,   1] http://127.0.0.1:8000/api/v1/users/1
+GET     200 [     42,    5,   1] http://127.0.0.1:8000/api/v1/diagnostics/ping
+GET     200 [   1346,  160,   1] http://127.0.0.1:8000/api/v2/products
+GET     200 [     64,    8,   1] http://127.0.0.1:8000/api/v2/products/1
+GET     200 [      2,    1,   1] http://127.0.0.1:8000/api/v2/cart

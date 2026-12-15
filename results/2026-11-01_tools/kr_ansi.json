@@ -1,0 +1,16 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/v0/products",
+  "port": 8000,
+  "status_noauth": 200,
+  "status_auth": 200
+ },
+ {
+  "method": "GET",
+  "path": "/api/v2/debug/config",
+  "port": 8000,
+  "status_noauth": 200,
+  "status_auth": 200
+ }
+]

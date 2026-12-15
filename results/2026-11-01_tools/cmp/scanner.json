@@ -1,0 +1,6 @@
+[{"method":"GET","path":"/api/v0/products","status_noauth":200,"status_auth":200},
+ {"method":"GET","path":"/api/v1/users/1","status_noauth":401,"status_auth":200},
+ {"method":"GET","path":"/api/v1/diagnostics/ping","status_noauth":401,"status_auth":200},
+ {"method":"GET","path":"/api/v2/debug/config","status_noauth":200,"status_auth":200},
+ {"method":"GET","path":"/api/internal/export","status_noauth":200,"status_auth":200},
+ {"method":"GET","path":"/api/v2/products","status_noauth":200,"status_auth":200}]

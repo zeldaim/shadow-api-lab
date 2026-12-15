@@ -1,0 +1,6 @@
+GET     200 [    197,   24,   1] http://127.0.0.1:8000/api/v0/products
+GET     200 [   1346,  160,   1] http://127.0.0.1:8000/api/v2/products
+GET     200 [     64,    8,   1] http://127.0.0.1:8000/api/v2/products/1
+ 100% |█████| (119/119, 2600 it/s)
+GET     200 [     38,    4,   1] http://127.0.0.1:8000/api/v2/debug/config
+12:07PM INF scan complete duration=52.647826 results=4
