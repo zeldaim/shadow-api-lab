@@ -1,5 +1,7 @@
 # Shadow / Zombie API 탐지 시뮬레이션
 
+[![ci](https://github.com/zeldaim/shadow-api-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/zeldaim/shadow-api-lab/actions/workflows/ci.yml)
+
 명세(인벤토리) + 능동 스캔 + 트래픽 미러링(Zeek)으로 Shadow · Zombie API를 판정하는 흐름을 로컬에서 끝까지 돌려 본다.
 실습망(pfSense)에서는 **미러링 위치와 스캐너 위치만** 바꾸면 같은 분석을 그대로 쓴다.
 
@@ -32,6 +34,9 @@ inventory/ (명세 16 + deprecated 3) ─────────────▶
 bash run_sim.sh
 # → runs/<시각>/report.md
 ```
+
+CI 는 모든 `.py` 문법 검사와 비밀값 검사(gitleaks)만 한다. 탐지 흐름은 crAPI · 스캐너 · Zeek 가 떠 있어야 돌아서 자동 시험이 아직 없다.
+(2026-12-27: `crapi/app/traffic_crapi.py` 가 커밋 때 100줄에서 잘려 있던 것을 문법 검사로 찾아 끝부분을 복원했다 — 복원한 부분은 아직 crAPI 에서 다시 돌려 보지 않았다.)
 
 ## 대시보드 (데모 — 샘플 데이터 포함)
 

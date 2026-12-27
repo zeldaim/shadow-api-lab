@@ -1,0 +1,37 @@
+# ci — 문법 검사 · 비밀값 검사. 자동 시험은 아직 없음 (crAPI · 스캐너가 떠 있어야 도는 랩이라).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read                 # 읽기만 — 이 워크플로는 아무것도 쓰거나 올리지 않는다
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: 모든 .py 문법 검사 (잘린 파일 · 문법 오류)
+        run: git ls-files -z '*.py' | xargs -0 python -m py_compile
+
+  gitleaks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0               # 이력 전체 — 지운 파일 속 비밀값도 찾는다
+          persist-credentials: false
+      - name: gitleaks (이미지 digest 고정, .gitleaksignore 는 확인한 오탐만)
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro"
+          zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --no-banner --exit-code 1
